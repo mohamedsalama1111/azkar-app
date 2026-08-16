@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100B2E">
+<title>ذِكر — أذكار المسلم</title>
+<meta name="description" content="تطبيق ذِكر لأذكار الصباح والمساء والنوم والتسبيح، بتصميم عربي أصيل وتجربة هادئة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="brand" data-nav="home">
+    <img src="assets/logo.svg" alt="" class="brand-mark">
+    <span class="brand-name">ذِكر</span>
+  </div>
+  <nav class="main-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-link is-active" data-nav="home">الرئيسية</button>
+    <button type="button" class="nav-link" data-nav="tasbih">التسبيح</button>
+    <button type="button" class="nav-link" data-nav="favorites">المفضلة</button>
+  </nav>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button type="button" class="nav-link is-active" data-nav="home">الرئيسية</button>
+  <button type="button" class="nav-link" data-nav="tasbih">التسبيح</button>
+  <button type="button" class="nav-link" data-nav="favorites">المفضلة</button>
+</div>
+
+<main id="app">
+
+  <section id="view-home" class="view is-active">
+
+    <section class="hero">
+      <p class="hero-eyebrow" id="heroEyebrow">حان وقت الذكر</p>
+      <h1 class="hero-verse">وَاذْكُرْ رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً</h1>
+      <p class="hero-sub" id="heroGreeting">اطمئنانك يبدأ بذكر قلبك، اختر وردك وابدأ</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="heroSuggested">أذكار الآن</button>
+        <button type="button" class="btn btn-ghost" data-nav="tasbih">التسبيح الحر</button>
+      </div>
+    </section>
+
+    <div class="bead-divider" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <section class="categories">
+      <div class="section-head">
+        <h2>ابدأ وردك</h2>
+        <p>كل قسم محفوظ تقدّمه اليوم، وكل ذكر يُعاد بعدده الوارد</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+  </section>
+
+  <section id="view-category" class="view">
+    <button type="button" class="back-btn" data-nav="home">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      رجوع
+    </button>
+    <div class="category-header">
+      <h2 id="categoryTitle"></h2>
+      <p id="categorySubtitle"></p>
+      <div class="progress-track">
+        <div class="progress-fill" id="categoryProgressFill"></div>
+      </div>
+      <p class="progress-label" id="categoryProgressLabel"></p>
+    </div>
+    <div class="zikr-list" id="zikrList"></div>
+  </section>
+
+  <section id="view-tasbih" class="view">
+    <div class="tasbih-wrap">
+      <h2>التسبيح الحر</h2>
+      <p class="tasbih-hint" id="tasbihTargetLabel">العدّاد بلا حدود، اختر هدفًا أو سبّح كما شئت</p>
+      <div class="tasbih-targets" id="tasbihTargets">
+        <button type="button" class="chip" data-target="33">33</button>
+        <button type="button" class="chip" data-target="99">99</button>
+        <button type="button" class="chip" data-target="100">100</button>
+        <button type="button" class="chip is-active" data-target="0">بلا حد</button>
+      </div>
+      <button type="button" class="tasbih-dial" id="tasbihDial">
+        <svg class="tasbih-ring" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="98" class="ring-track"/>
+          <circle cx="110" cy="110" r="98" class="ring-fill" id="tasbihRingFill"/>
+        </svg>
+        <span class="tasbih-count" id="tasbihCount">0</span>
+        <span class="tasbih-tap-label">اضغط للعد</span>
+      </button>
+      <div class="tasbih-actions">
+        <button type="button" class="btn btn-ghost" id="tasbihReset">تصفير</button>
+        <button type="button" class="btn btn-ghost" id="tasbihVibrate">الاهتزاز: مفعّل</button>
+      </div>
+      <p class="tasbih-total" id="tasbihTotal"></p>
+    </div>
+  </section>
+
+  <section id="view-favorites" class="view">
+    <div class="category-header">
+      <h2>المفضلة</h2>
+      <p>الأذكار التي اخترت الاحتفاظ بها لسرعة الرجوع إليها</p>
+    </div>
+    <div class="zikr-list" id="favoritesList"></div>
+    <p class="empty-state" id="favoritesEmpty">لا توجد أذكار في مفضلتك بعد، اضغط على نجمة أي ذكر لإضافته هنا</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="assets/logo.svg" alt="" class="footer-mark">
+  <p>اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</p>
+  <p class="footer-note">ذِكر — رفيقك اليومي في أذكار الصباح والمساء</p>
+</footer>
+
+<footer class="dev-footer">
+  <a href="#" class="dev-mark">ذ</a>
+  <p class="dev-copyright">© 2026 ذِكر. All rights reserved.</p>
+  <div class="dev-credit">
+    <span>Eng. Mohamed Salama</span>
+    <span class="dev-sep">|</span>
+    <span>Software Engineer</span>
+    <span class="dev-sep">|</span>
+    <span>Full-Stack Developer</span>
+    <span class="dev-sep">|</span>
+    <span>Competitive Programmer</span>
+  </div>
+</footer>
+
+<div class="zikr-toast" id="zikrToast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
