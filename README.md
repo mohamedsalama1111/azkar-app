@@ -74,3 +74,5 @@ python3 -m http.server 8000
 
 **Eng. Mohamed Salama**
 Software Engineer · Full-Stack Developer · Competitive Programmer
+**Eng. Mohamed Reda**
+Software Engineer · Front-End Developer 
