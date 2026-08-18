@@ -1,9 +1,10 @@
-const CACHE_NAME = "zikr-cache-v1";
+const CACHE_NAME = "zikr-cache-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/data.js",
+  "./js/prayer.js",
   "./js/app.js",
   "./manifest.json",
   "./assets/logo.svg",
